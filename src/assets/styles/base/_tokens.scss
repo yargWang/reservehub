@@ -1,0 +1,43 @@
+@use '../abstracts' as a;
+
+:root {
+  // Primitive colors
+  @each $name, $value in a.$colors {
+    --color-#{$name}: #{$value};
+  }
+
+  // Semantic colors
+  @each $name, $value in a.$semantic-colors {
+    --color-#{$name}: #{$value};
+  }
+
+  // Border widths
+  @each $name, $value in a.$border-widths {
+    --border-width-#{$name}: #{$value};
+  }
+
+  // Border radii
+  @each $name, $value in a.$radii {
+    --radius-#{$name}: #{$value};
+  }
+
+  // Shadows
+  @each $name, $value in a.$shadows {
+    --shadow-#{$name}: #{$value};
+  }
+
+  // Primitive spacing
+  @each $name, $value in a.$spacing {
+    --space-#{$name}: #{$value};
+  }
+
+  // Semantic spacing
+  @each $name, $value in a.$semantic-spacing {
+    --space-#{$name}: #{$value};
+  }
+
+  // Container widths
+  @each $name, $value in a.$container-widths {
+    --container-#{$name}: #{$value};
+  }
+}
