@@ -95,82 +95,50 @@ src/assets/styles/
 
 ### Sprint 1.3 — SCSS Design System
 
-#### Completed Steps
+### Sprint 1.3 — SCSS Design System
 
-- [x] Step 1.3.0 — Environment & Architecture Audit
-- [x] Step 1.3.1 — SCSS Architecture
-- [x] Step 1.3.2 — Design Tokens & Variables
-- [x] Step 1.3.3 — Spacing System
-- [x] Step 1.3.4 — Breakpoints & Mixins
-- [x] Step 1.3.5 — CSS Reset
-- [x] Step 1.3.6 — Typography
-- [x] Step 1.3.7.0 — Existing Code Audit
-
-#### Implementation Checklist
-
-- [x] Create global SCSS structure
-- [x] CSS Reset
-- [x] Design Tokens
+- [x] Environment & architecture audit
+- [x] Global SCSS architecture
+- [x] Primitive and semantic color tokens
 - [x] CSS Custom Properties
 - [x] SCSS Variables
-- [x] Breakpoints
-- [x] Mixins
-- [x] Typography
+- [x] Border width, radius and shadow tokens
 - [x] Spacing system
-- [ ] Refactor hardcoded styles
-- [ ] Final validation and testing
-- [ ] Final sprint commit and push
+- [x] Container width tokens
+- [x] Mobile-first breakpoints
+- [x] Responsive mixins
+- [x] Modern CSS Reset
+- [x] Typography system
+- [x] AppHeader refactor
+- [x] AppFooter refactor
+- [x] CustomerLayout refactor
+- [x] HomeView refactor
+- [x] RestaurantsView refactor
+- [x] Responsive regression testing
+- [x] Sass compilation and mixin validation
+- [x] Keyboard focus and reduced motion validation
+- [x] Document language and metadata
+- [x] Lint, type-check, unit tests and production build
 
-#### Current SCSS Architecture
-
-```text
-src/assets/styles/
-├── abstracts/
-│   ├── _breakpoints.scss
-│   ├── _index.scss
-│   ├── _mixins.scss
-│   └── _variables.scss
-├── base/
-│   ├── _reset.scss
-│   ├── _tokens.scss
-│   └── _typography.scss
-└── main.scss
-```
-
-#### Development Checkpoint
-
-- Branch: `feat/project-architecture`
-- Primitive and semantic color tokens implemented
-- Border, radius and shadow tokens implemented
-- 22 spacing tokens implemented
-- 6 container width tokens implemented
-- 5 responsive breakpoints implemented
-- Responsive `respond-to()` mixin implemented
-- Modern CSS Reset implemented
-- 33 typography tokens implemented
-- Global typography styles implemented
-- Lint, type-check, unit tests and production build passed
-- Existing customer components audited
-
-#### Pending Validation
-
-- [ ] Sass mixin positive and negative tests
-- [ ] Responsive breakpoint boundary tests
-- [ ] Keyboard focus visibility
-- [ ] Responsive regression testing
-- [ ] 200% browser zoom testing
 
 ## Next Step
 
-### Step 1.3.7 — Global Style Integration & Refactor
+## Next Step
 
-- [x] Step 1.3.7.0 — Existing Code Audit
-- [ ] Step 1.3.7.1 — AppHeader Refactor
-- [ ] Step 1.3.7.2 — AppFooter Refactor
-- [ ] Step 1.3.7.3 — CustomerLayout Refactor
-- [ ] Step 1.3.7.4 — HomeView Refactor
-- [ ] Step 1.3.7.5 — RestaurantsView Refactor
-- [ ] Step 1.3.7.6 — Integration Testing
+### Sprint 1.4 — Restaurant Dashboard Layout
+
+- [ ] Audit existing project structure and routing
+- [ ] Design dashboard layout architecture
+- [ ] Create dashboard layout
+- [ ] Create dashboard sidebar
+- [ ] Create dashboard header
+- [ ] Configure nested dashboard routes
+- [ ] Create dashboard overview page
+- [ ] Implement responsive layout
+- [ ] Reuse existing SCSS Design System
+- [ ] Validate navigation and accessibility
+- [ ] Run lint, type-check, unit tests and build
+- [ ] Commit and push
 
 Continue on the existing `feat/project-architecture` branch.
 
