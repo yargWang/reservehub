@@ -183,3 +183,92 @@ $container-widths: (
   '2xl': 90rem,
   'full': 100%,
 );
+
+// ==================================================
+// Font family tokens
+// ==================================================
+
+$font-families: (
+  'sans': (
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'Noto Sans TC',
+    'Microsoft JhengHei',
+    sans-serif,
+  ),
+  'mono': (
+    ui-monospace,
+    'SFMono-Regular',
+    Consolas,
+    'Liberation Mono',
+    monospace,
+  ),
+);
+
+// ==================================================
+// Font size tokens
+// ==================================================
+
+$font-sizes: (
+  'xs': 0.75rem,
+  'sm': 0.875rem,
+  'base': 1rem,
+  'lg': 1.125rem,
+  'xl': 1.25rem,
+  '2xl': 1.5rem,
+  '3xl': 2rem,
+  '4xl': 2.5rem,
+  '5xl': 3rem,
+);
+
+// ==================================================
+// Font weight tokens
+// ==================================================
+
+$font-weights: (
+  'normal': 400,
+  'medium': 500,
+  'semibold': 600,
+  'bold': 700,
+);
+
+// ==================================================
+// Line height tokens
+// ==================================================
+
+$line-heights: (
+  'tight': 1.2,
+  'heading': 1.25,
+  'snug': 1.3,
+  'compact': 1.4,
+  'normal': 1.5,
+  'relaxed': 1.75,
+);
+
+// ==================================================
+// Letter spacing tokens
+// ==================================================
+
+$letter-spacings: (
+  'tight': -0.025em,
+  'normal': 0,
+  'wide': 0.025em,
+);
+
+// ==================================================
+// Semantic font size tokens
+// ==================================================
+
+$semantic-font-sizes: (
+  'display': var(--font-size-4xl),
+  'h1': var(--font-size-3xl),
+  'h2': var(--font-size-2xl),
+  'h3': var(--font-size-xl),
+  'h4': var(--font-size-lg),
+  'h5': var(--font-size-base),
+  'h6': var(--font-size-sm),
+  'body': var(--font-size-base),
+  'caption': var(--font-size-xs),
+);

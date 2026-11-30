@@ -1,0 +1,79 @@
+// ==================================================
+// Global typography
+// ==================================================
+
+body {
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+  letter-spacing: var(--letter-spacing-normal);
+  color: var(--color-text);
+}
+
+// ==================================================
+// Headings
+// ==================================================
+
+:where(h1, h2) {
+  font-weight: var(--font-weight-bold);
+}
+
+:where(h3, h4, h5, h6) {
+  font-weight: var(--font-weight-semibold);
+}
+
+:where(h1) {
+  font-size: var(--font-size-h1);
+  line-height: var(--line-height-heading);
+}
+
+:where(h2) {
+  font-size: var(--font-size-h2);
+  line-height: var(--line-height-snug);
+}
+
+:where(h3) {
+  font-size: var(--font-size-h3);
+  line-height: var(--line-height-compact);
+}
+
+:where(h4) {
+  font-size: var(--font-size-h4);
+  line-height: var(--line-height-compact);
+}
+
+:where(h5) {
+  font-size: var(--font-size-h5);
+  line-height: var(--line-height-compact);
+}
+
+:where(h6) {
+  font-size: var(--font-size-h6);
+  line-height: var(--line-height-compact);
+}
+
+// ==================================================
+// Supporting text
+// ==================================================
+
+:where(small) {
+  font-size: var(--font-size-sm);
+}
+
+:where(strong, b) {
+  font-weight: var(--font-weight-bold);
+}
+
+:where(code, kbd, samp, pre) {
+  font-family: var(--font-family-mono);
+}
+
+// ==================================================
+// Links
+// ==================================================
+
+:where(a) {
+  color: var(--color-primary);
+  text-underline-offset: 0.15em;
+}
