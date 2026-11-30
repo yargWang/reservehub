@@ -1,22 +1,42 @@
 <template>
   <section class="home">
-    <h1>ReserveHub</h1>
-    <p>找到理想餐廳，預約美好時光。</p>
+    <h1 class="home__title">ReserveHub</h1>
+
+    <p class="home__description">找到理想餐廳，預約美好時光。</p>
   </section>
 </template>
 
 <style scoped lang="scss">
+@use '@/assets/styles/abstracts' as a;
+
 .home {
-  padding: 4rem 1.5rem;
+  max-width: var(--container-xl);
+  margin-inline: auto;
+  padding-block: var(--space-12);
+  padding-inline: var(--space-page-padding);
+
   text-align: center;
 
-  h1 {
-    color: #173f35;
-    font-size: 3rem;
+  @include a.respond-to('md') {
+    padding-block: var(--space-16);
+    padding-inline: var(--space-6);
   }
 
-  p {
-    color: #68736d;
+  &__title {
+    color: var(--color-primary);
+    font-size: var(--font-size-display);
+    line-height: var(--line-height-tight);
+
+    @include a.respond-to('md') {
+      font-size: var(--font-size-5xl);
+    }
+  }
+
+  &__description {
+    margin-block-start: var(--space-4);
+
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-base);
   }
 }
 </style>

@@ -1,25 +1,31 @@
 <template>
   <section class="restaurants">
-    <h1>探索餐廳</h1>
+    <h1 class="restaurants__title">探索餐廳</h1>
 
-    <p>尋找適合你的下一間餐廳。</p>
+    <p class="restaurants__description">尋找適合你的下一間餐廳。</p>
   </section>
 </template>
 
 <style scoped lang="scss">
-.restaurants {
-  max-width: 1200px;
-  margin-inline: auto;
-  padding: 3rem 1.5rem;
+@use '@/assets/styles/abstracts' as a;
 
-  h1 {
-    color: #173f35;
-    font-size: 2rem;
-    margin-bottom: 1rem;
+.restaurants {
+  max-width: var(--container-xl);
+  margin-inline: auto;
+  padding-block: var(--space-section-gap);
+  padding-inline: var(--space-page-padding);
+
+  @include a.respond-to('sm') {
+    padding-inline: var(--space-6);
   }
 
-  p {
-    color: #68736d;
+  &__title {
+    margin-block-end: var(--space-4);
+    color: var(--color-primary);
+  }
+
+  &__description {
+    color: var(--color-text-secondary);
   }
 }
 </style>

@@ -25,7 +25,7 @@ import AppFooter from '../components/common/AppFooter.vue'
   min-height: 100vh;
   min-height: 100dvh;
 
-  background-color: #f7f7f5;
+  background-color: var(--color-background);
 
   &__main {
     flex: 1;
