@@ -39,6 +39,7 @@ const emit = defineEmits<{
     gap: var(--space-icon-gap);
     min-height: var(--space-10);
     padding: var(--space-2) var(--space-3);
+    border-inline-start: var(--border-width-medium) solid transparent;
     border-radius: var(--radius-md);
     color: var(--color-text-secondary);
     text-decoration: none;
@@ -53,6 +54,7 @@ const emit = defineEmits<{
     }
 
     &--active {
+      border-inline-start-color: var(--color-primary);
       background-color: var(--color-primary-light);
       color: var(--color-primary);
       font-weight: var(--font-weight-semibold);

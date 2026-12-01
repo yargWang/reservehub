@@ -9,7 +9,7 @@ import AppFooter from '../components/common/AppFooter.vue'
   <div class="customer-layout">
     <AppHeader />
 
-    <main class="customer-layout__main">
+    <main id="main-content" class="customer-layout__main" tabindex="-1">
       <RouterView />
     </main>
 

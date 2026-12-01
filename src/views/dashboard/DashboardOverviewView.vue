@@ -149,10 +149,9 @@ const recentReservations = [...reservations]
 </template>
 
 <style scoped lang="scss">
-@use '../../assets/styles/abstracts' as a;
-
 .dashboard-overview {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
 
   &__title {
@@ -170,20 +169,15 @@ const recentReservations = [...reservations]
 
   &__stats {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
     gap: var(--space-card-gap);
     margin: 0;
-
-    @include a.respond-to('sm') {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    @include a.respond-to('lg') {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
+    min-width: 0;
   }
 
   &__table-region {
+    min-width: 0;
+    max-width: 100%;
     overflow-x: auto;
 
     &:focus-visible {

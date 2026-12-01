@@ -56,7 +56,6 @@ const numberFormatter = new Intl.NumberFormat('zh-TW')
       <StatCard
         v-for="stat in stats"
         :key="stat.id"
-        class="admin-overview__stat"
         :label="stat.label"
         :value="numberFormatter.format(stat.value)"
         :unit="stat.unit"
@@ -66,8 +65,6 @@ const numberFormatter = new Intl.NumberFormat('zh-TW')
 </template>
 
 <style scoped lang="scss">
-@use '../../assets/styles/abstracts' as a;
-
 .admin-overview {
   display: grid;
   gap: var(--space-6);
@@ -94,20 +91,9 @@ const numberFormatter = new Intl.NumberFormat('zh-TW')
 
   &__stats {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
     gap: var(--space-card-gap);
     margin: 0;
-
-    @include a.respond-to('sm') {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    @include a.respond-to('xl') {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
-
-  &__stat {
     min-width: 0;
   }
 }

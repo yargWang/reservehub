@@ -6,7 +6,7 @@ import ManagementSidebar from '@/components/shared/ManagementSidebar.vue'
 
 import type { NavigationItem } from '@/types/navigation'
 
-defineProps<{
+const props = defineProps<{
   title: string
   sidebarId: string
   navigationLabel: string
@@ -14,6 +14,7 @@ defineProps<{
 }>()
 
 const isSidebarOpen = ref(false)
+const sidebar = ref<HTMLElement | null>(null)
 const header = ref<InstanceType<typeof ManagementHeader> | null>(null)
 
 function toggleSidebar() {
@@ -26,10 +27,30 @@ function closeSidebar() {
   isSidebarOpen.value = false
   header.value?.focusSidebarToggle()
 }
+
+function restoreFocusWhenControlHides(event: FocusEvent) {
+  const { target, relatedTarget } = event
+  if (relatedTarget || !(target instanceof HTMLElement) || target.getClientRects().length) return
+
+  // A breakpoint can hide the focused sidebar link or disclosure button.
+  queueMicrotask(() => {
+    if (!target.isConnected || document.activeElement !== document.body) return
+
+    if (sidebar.value?.contains(target)) {
+      header.value?.focusSidebarToggle()
+    } else if (target.getAttribute('aria-controls') === props.sidebarId) {
+      sidebar.value?.querySelector<HTMLAnchorElement>('a[aria-current="page"]')?.focus()
+    }
+  })
+}
 </script>
 
 <template>
-  <div class="management-shell" @keydown.esc="closeSidebar">
+  <div
+    class="management-shell"
+    @keydown.esc="closeSidebar"
+    @focusout="restoreFocusWhenControlHides"
+  >
     <ManagementHeader
       ref="header"
       :title="title"
@@ -41,6 +62,7 @@ function closeSidebar() {
     <div class="management-shell__body">
       <div
         :id="sidebarId"
+        ref="sidebar"
         class="management-shell__sidebar"
         :class="{ 'management-shell__sidebar--open': isSidebarOpen }"
       >
@@ -51,7 +73,7 @@ function closeSidebar() {
         />
       </div>
 
-      <main class="management-shell__main">
+      <main id="main-content" class="management-shell__main" tabindex="-1">
         <slot />
       </main>
     </div>

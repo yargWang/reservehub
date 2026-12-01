@@ -17,11 +17,17 @@ const router = createRouter({
           path: '',
           name: 'home',
           component: HomeView,
+          meta: {
+            title: '首頁',
+          },
         },
         {
           path: 'restaurants',
           name: 'restaurants',
           component: RestaurantsView,
+          meta: {
+            title: '探索餐廳',
+          },
         },
       ],
     },
@@ -34,6 +40,9 @@ const router = createRouter({
           path: '',
           name: 'dashboard-overview',
           component: () => import('../views/dashboard/DashboardOverviewView.vue'),
+          meta: {
+            title: '餐廳營運總覽',
+          },
         },
       ],
     },
@@ -46,6 +55,9 @@ const router = createRouter({
           path: '',
           name: 'admin-overview',
           component: () => import('../views/admin/AdminOverviewView.vue'),
+          meta: {
+            title: '平台管理總覽',
+          },
         },
       ],
     },

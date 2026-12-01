@@ -23,7 +23,13 @@ defineProps<{
 
 <style scoped lang="scss">
 .stat-card {
+  min-width: 0;
   padding: var(--space-4);
+
+  &__label,
+  &__value {
+    overflow-wrap: anywhere;
+  }
 
   &__label,
   &__unit {

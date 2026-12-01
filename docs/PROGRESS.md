@@ -5,8 +5,9 @@ Last updated: 2026-12-01
 ## Current Status
 
 - Current branch: `feat/project-architecture`
-- Latest validated sprint: Sprint 1.6 — Base Components & Refactoring
-- Next sprint: Sprint 1.7 — Responsive & Accessibility
+- Latest fully validated sprint: **Sprint 1.6 — Base Components & Refactoring**
+- Current milestone: **Sprint 1.7.2 — Consolidated Fixes**
+- Next step: **Sprint 1.7.3 — Regression Tests & Sprint Closure**
 
 ## Completed
 
@@ -251,23 +252,29 @@ Target milestone validation: 8 test files and 22 passing tests.
 - Use deterministic mock data until real API integration is introduced.
 - Defer authentication, authorization and RBAC to future sprints.
 
+## Sprint 1.7 — Responsive & Accessibility
+
+### Sprint 1.7.1 — Static Source Audit
+
+- [x] Complete the static source audit.
+
+### Sprint 1.7.2 — Consolidated Fixes
+
+- [x] Implement route titles, the skip link and SPA main-content focus handling.
+- [x] Improve the responsive statistics grids, keyboard-scrollable reservations table and management sidebar.
+- [x] Pass targeted type checking and the regression suite (8 files, 22 tests), including route and focus coverage with a memory router.
+- [x] Pass milestone validation: `npm run format`, `npm run lint`, `npm run type-check`, `npm run test:unit -- --run`, `npm run build` and `git diff --check`.
+- [x] Verify in the local Chromium browser: four page titles, skip-link focus, SPA focus, Escape focus restoration, focus handoff in both directions across the management breakpoint, and keyboard scrolling within the Dashboard table at 320 px. Dashboard and Admin showed no page-level horizontal overflow at the tested widths.
+
 ## Next Step
 
-### Sprint 1.7 — Responsive & Accessibility
+### Sprint 1.7.3 — Regression Tests & Sprint Closure
 
-Proposed scope:
-
-- [ ] Audit responsive behavior across all application areas
-- [ ] Validate mobile, tablet and desktop layouts
-- [ ] Review horizontal overflow and responsive tables
-- [ ] Review keyboard navigation and focus visibility
-- [ ] Review semantic HTML and landmark regions
-- [ ] Review accessible names and ARIA attributes
-- [ ] Evaluate color contrast against WCAG AA
-- [ ] Review reduced-motion behavior
-- [ ] Fix identified responsive and accessibility issues
-- [ ] Add regression tests where appropriate
-- [ ] Run final engineering validation
+- [ ] Add automated accessibility regression coverage for keyboard and responsive behavior.
+- [ ] Verify sidebar focus handoff and table operation in Firefox and Safari.
+- [ ] Verify landmark and table announcements with a screen reader and horizontal table scrolling on a touch device.
+- [ ] Run Lighthouse and complete the WCAG AA contrast and reduced-motion review.
+- [ ] Run final engineering validation and review the diff before closing Sprint 1.7.
 
 ## Upcoming
 
