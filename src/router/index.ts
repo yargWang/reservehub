@@ -37,6 +37,18 @@ const router = createRouter({
         },
       ],
     },
+    {
+      path: '/admin',
+      component: () => import('../layouts/AdminLayout.vue'),
+
+      children: [
+        {
+          path: '',
+          name: 'admin-overview',
+          component: () => import('../views/admin/AdminOverviewView.vue'),
+        },
+      ],
+    },
   ],
 })
 
