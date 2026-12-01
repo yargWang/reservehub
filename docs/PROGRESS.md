@@ -120,25 +120,18 @@ src/assets/styles/
 - [x] Document language and metadata
 - [x] Lint, type-check, unit tests and production build
 
-
 ## Next Step
 
 ## Next Step
 
 ### Sprint 1.4 — Restaurant Dashboard Layout
 
-- [ ] Audit existing project structure and routing
-- [ ] Design dashboard layout architecture
-- [ ] Create dashboard layout
-- [ ] Create dashboard sidebar
-- [ ] Create dashboard header
-- [ ] Configure nested dashboard routes
-- [ ] Create dashboard overview page
-- [ ] Implement responsive layout
-- [ ] Reuse existing SCSS Design System
-- [ ] Validate navigation and accessibility
-- [ ] Run lint, type-check, unit tests and build
-- [ ] Commit and push
+- [x] Dashboard layout and nested `/dashboard` route
+- [x] Responsive sidebar with keyboard controls
+- [x] Overview statistics and recent reservations with mock data
+- [x] Browser validation for navigation, responsive layout and keyboard interaction
+- [x] Dashboard and customer route regression tests
+- [x] Format, lint, type check, unit tests and production build
 
 Continue on the existing `feat/project-architecture` branch.
 

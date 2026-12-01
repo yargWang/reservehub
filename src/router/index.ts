@@ -25,6 +25,18 @@ const router = createRouter({
         },
       ],
     },
+    {
+      path: '/dashboard',
+      component: () => import('../layouts/DashboardLayout.vue'),
+
+      children: [
+        {
+          path: '',
+          name: 'dashboard-overview',
+          component: () => import('../views/dashboard/DashboardOverviewView.vue'),
+        },
+      ],
+    },
   ],
 })
 
