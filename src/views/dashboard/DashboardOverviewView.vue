@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import BaseCard from '@/components/base/BaseCard.vue'
+import StatCard from '@/components/shared/StatCard.vue'
+
 type ReservationStatus = 'pending' | 'confirmed' | 'seated'
 
 interface OverviewReservation {
@@ -59,7 +62,9 @@ const statusLabels: Record<ReservationStatus, string> = {
 const todayReservations = reservations.filter(
   ({ startsAt }) => startsAt.slice(0, 10) === reportDate,
 )
+
 const todayPendingCount = todayReservations.filter(({ status }) => status === 'pending').length
+
 const todayGuestCount = todayReservations
   .filter(({ status }) => status === 'seated')
   .reduce((total, { partySize }) => total + partySize, 0)
@@ -80,22 +85,23 @@ const recentReservations = [...reservations]
   <div class="dashboard-overview">
     <div>
       <h1 class="dashboard-overview__title">營運總覽</h1>
+
       <p class="dashboard-overview__date">
         示範資料 · <time :datetime="reportDate">{{ reportDate }}</time>
       </p>
     </div>
 
     <dl class="dashboard-overview__stats" aria-label="營運統計">
-      <div v-for="stat in stats" :key="stat.id" class="dashboard-overview__stat">
-        <dt class="dashboard-overview__label">{{ stat.label }}</dt>
-        <dd class="dashboard-overview__value">
-          {{ stat.value }}
-          <span class="dashboard-overview__unit">{{ stat.unit }}</span>
-        </dd>
-      </div>
+      <StatCard
+        v-for="stat in stats"
+        :key="stat.id"
+        :label="stat.label"
+        :value="stat.value"
+        :unit="stat.unit"
+      />
     </dl>
 
-    <div
+    <BaseCard
       class="dashboard-overview__table-region"
       role="region"
       aria-labelledby="dashboard-reservations-caption"
@@ -105,6 +111,7 @@ const recentReservations = [...reservations]
         <caption id="dashboard-reservations-caption">
           近期預約
         </caption>
+
         <thead>
           <tr>
             <th scope="col">預約時間</th>
@@ -113,6 +120,7 @@ const recentReservations = [...reservations]
             <th scope="col">狀態</th>
           </tr>
         </thead>
+
         <tbody>
           <tr v-for="reservation in recentReservations" :key="reservation.id">
             <td>
@@ -120,8 +128,11 @@ const recentReservations = [...reservations]
                 {{ reservation.startsAt.replace('T', ' ') }}
               </time>
             </td>
+
             <td>{{ reservation.guestName }}</td>
+
             <td>{{ reservation.partySize }} 人</td>
+
             <td>
               <span
                 class="dashboard-overview__status"
@@ -133,7 +144,7 @@ const recentReservations = [...reservations]
           </tr>
         </tbody>
       </table>
-    </div>
+    </BaseCard>
   </div>
 </template>
 
@@ -170,36 +181,6 @@ const recentReservations = [...reservations]
     @include a.respond-to('lg') {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
-  }
-
-  &__stat,
-  &__table-region {
-    border: var(--border-width-thin) solid var(--color-border);
-    border-radius: var(--radius-lg);
-    background-color: var(--color-surface);
-  }
-
-  &__stat {
-    padding: var(--space-4);
-  }
-
-  &__label,
-  &__unit {
-    color: var(--color-text-secondary);
-    font-size: var(--font-size-sm);
-  }
-
-  &__value {
-    margin: var(--space-2) 0 0;
-    color: var(--color-text);
-    font-size: var(--font-size-3xl);
-    font-weight: var(--font-weight-bold);
-    line-height: var(--line-height-heading);
-    font-variant-numeric: tabular-nums;
-  }
-
-  &__unit {
-    font-weight: var(--font-weight-normal);
   }
 
   &__table-region {

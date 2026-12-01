@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import StatCard from '@/components/shared/StatCard.vue'
+
 interface OverviewStat {
   id: string
   label: string
@@ -51,18 +53,14 @@ const numberFormatter = new Intl.NumberFormat('zh-TW')
     </div>
 
     <dl class="admin-overview__stats" aria-label="平台營運統計">
-      <div v-for="stat in stats" :key="stat.id" class="admin-overview__stat">
-        <dt class="admin-overview__label">
-          {{ stat.label }}
-        </dt>
-
-        <dd class="admin-overview__value">
-          {{ numberFormatter.format(stat.value) }}
-          <span class="admin-overview__unit">
-            {{ stat.unit }}
-          </span>
-        </dd>
-      </div>
+      <StatCard
+        v-for="stat in stats"
+        :key="stat.id"
+        class="admin-overview__stat"
+        :label="stat.label"
+        :value="numberFormatter.format(stat.value)"
+        :unit="stat.unit"
+      />
     </dl>
   </div>
 </template>
@@ -111,29 +109,6 @@ const numberFormatter = new Intl.NumberFormat('zh-TW')
 
   &__stat {
     min-width: 0;
-    padding: var(--space-4);
-    border: var(--border-width-thin) solid var(--color-border);
-    border-radius: var(--radius-lg);
-    background-color: var(--color-surface);
-  }
-
-  &__label,
-  &__unit {
-    color: var(--color-text-secondary);
-    font-size: var(--font-size-sm);
-  }
-
-  &__value {
-    margin: var(--space-2) 0 0;
-    color: var(--color-text);
-    font-size: var(--font-size-3xl);
-    font-weight: var(--font-weight-bold);
-    line-height: var(--line-height-heading);
-    font-variant-numeric: tabular-nums;
-  }
-
-  &__unit {
-    font-weight: var(--font-weight-normal);
   }
 }
 </style>
