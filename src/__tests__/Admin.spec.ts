@@ -50,18 +50,19 @@ describe('Admin', () => {
 
       expect(toggle.attributes('aria-expanded')).toBe('false')
       expect(overviewLink.attributes('aria-current')).toBe('page')
+      expect(sidebar.classes()).not.toContain('management-shell__sidebar--open')
 
       await toggle.trigger('click')
 
       expect(toggle.attributes('aria-expanded')).toBe('true')
-      expect(sidebar.classes()).toContain('admin-layout__sidebar--open')
+      expect(sidebar.classes()).toContain('management-shell__sidebar--open')
 
       await overviewLink.trigger('keydown', {
         key: 'Escape',
       })
 
       expect(toggle.attributes('aria-expanded')).toBe('false')
-      expect(sidebar.classes()).not.toContain('admin-layout__sidebar--open')
+      expect(sidebar.classes()).not.toContain('management-shell__sidebar--open')
 
       await toggle.trigger('click')
 
@@ -74,7 +75,7 @@ describe('Admin', () => {
       await flushPromises()
 
       expect(toggle.attributes('aria-expanded')).toBe('false')
-      expect(sidebar.classes()).not.toContain('admin-layout__sidebar--open')
+      expect(sidebar.classes()).not.toContain('management-shell__sidebar--open')
     } finally {
       wrapper.unmount()
     }
@@ -87,19 +88,42 @@ describe('Admin', () => {
       expect(wrapper.find('.admin-layout').exists()).toBe(true)
       expect(wrapper.find('.dashboard-layout').exists()).toBe(false)
 
+      const adminToggle = wrapper.get('button[aria-controls="admin-sidebar"]')
+
+      await adminToggle.trigger('click')
+
+      expect(adminToggle.attributes('aria-expanded')).toBe('true')
+
       await router.push({ name: 'dashboard-overview' })
       await flushPromises()
 
+      expect(router.currentRoute.value.name).toBe('dashboard-overview')
       expect(wrapper.find('.admin-layout').exists()).toBe(false)
       expect(wrapper.find('.dashboard-layout').exists()).toBe(true)
       expect(wrapper.get('main h1').text()).toBe('營運總覽')
+      expect(wrapper.get('header').text()).toContain('ReserveHub 餐廳管理')
+      expect(wrapper.find('#admin-sidebar').exists()).toBe(false)
+
+      const dashboardToggle = wrapper.get('button[aria-controls="dashboard-sidebar"]')
+
+      expect(dashboardToggle.attributes('aria-expanded')).toBe('false')
+
+      await dashboardToggle.trigger('click')
+
+      expect(dashboardToggle.attributes('aria-expanded')).toBe('true')
 
       await router.push({ name: 'admin-overview' })
       await flushPromises()
 
+      expect(router.currentRoute.value.name).toBe('admin-overview')
       expect(wrapper.find('.dashboard-layout').exists()).toBe(false)
       expect(wrapper.find('.admin-layout').exists()).toBe(true)
       expect(wrapper.get('main h1').text()).toBe('平台總覽')
+      expect(wrapper.get('header').text()).toContain('ReserveHub 平台管理')
+      expect(wrapper.find('#dashboard-sidebar').exists()).toBe(false)
+      expect(wrapper.get('button[aria-controls="admin-sidebar"]').attributes('aria-expanded')).toBe(
+        'false',
+      )
 
       await wrapper.get('header a').trigger('click')
       await flushPromises()
@@ -107,6 +131,7 @@ describe('Admin', () => {
       expect(router.currentRoute.value.name).toBe('home')
       expect(wrapper.find('.admin-layout').exists()).toBe(false)
       expect(wrapper.find('.dashboard-layout').exists()).toBe(false)
+      expect(wrapper.find('.management-shell').exists()).toBe(false)
       expect(wrapper.get('h1').text()).toBe('ReserveHub')
       expect(wrapper.find('footer').exists()).toBe(true)
     } finally {
