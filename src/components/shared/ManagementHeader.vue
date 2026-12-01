@@ -4,6 +4,7 @@ import { ref } from 'vue'
 import { RouterLink } from 'vue-router'
 
 defineProps<{
+  title: string
   sidebarId: string
   isSidebarOpen: boolean
 }>()
@@ -26,11 +27,11 @@ defineExpose({ focusSidebarToggle })
 </script>
 
 <template>
-  <header class="dashboard-header">
-    <p class="dashboard-header__title">ReserveHub 餐廳管理</p>
+  <header class="management-header">
+    <p class="management-header__title">{{ title }}</p>
 
-    <div class="dashboard-header__actions">
-      <RouterLink class="dashboard-header__link" :to="{ name: 'home' }">
+    <div class="management-header__actions">
+      <RouterLink class="management-header__link" :to="{ name: 'home' }">
         <ArrowLeft :size="18" aria-hidden="true" />
         返回前台
       </RouterLink>
@@ -38,7 +39,7 @@ defineExpose({ focusSidebarToggle })
       <button
         ref="sidebarToggle"
         type="button"
-        class="dashboard-header__toggle"
+        class="management-header__toggle"
         :aria-controls="sidebarId"
         :aria-expanded="isSidebarOpen"
         @click="emit('toggle-sidebar')"
@@ -51,9 +52,9 @@ defineExpose({ focusSidebarToggle })
 </template>
 
 <style scoped lang="scss">
-@use '../../assets/styles/abstracts' as a;
+@use '@/assets/styles/abstracts' as a;
 
-.dashboard-header {
+.management-header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;

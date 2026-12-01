@@ -1,6 +1,12 @@
 <script setup lang="ts">
-import { LayoutDashboard } from 'lucide-vue-next'
 import { RouterLink } from 'vue-router'
+
+import type { NavigationItem } from '@/types/navigation'
+
+defineProps<{
+  label: string
+  items: readonly NavigationItem[]
+}>()
 
 const emit = defineEmits<{
   'select-link': []
@@ -8,21 +14,23 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <nav class="dashboard-sidebar" aria-label="餐廳管理導覽">
+  <nav class="management-sidebar" :aria-label="label">
     <RouterLink
-      class="dashboard-sidebar__link"
-      exact-active-class="dashboard-sidebar__link--active"
-      :to="{ name: 'dashboard-overview' }"
+      v-for="item in items"
+      :key="item.id"
+      class="management-sidebar__link"
+      exact-active-class="management-sidebar__link--active"
+      :to="item.to"
       @click.left.exact="emit('select-link')"
     >
-      <LayoutDashboard :size="20" aria-hidden="true" />
-      營運總覽
+      <component :is="item.icon" :size="20" aria-hidden="true" />
+      {{ item.label }}
     </RouterLink>
   </nav>
 </template>
 
 <style scoped lang="scss">
-.dashboard-sidebar {
+.management-sidebar {
   padding: var(--space-page-padding);
 
   &__link {

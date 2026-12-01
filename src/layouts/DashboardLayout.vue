@@ -1,13 +1,26 @@
 <script setup lang="ts">
+import { LayoutDashboard } from 'lucide-vue-next'
 import { ref } from 'vue'
 import { RouterView } from 'vue-router'
 
-import DashboardHeader from '../components/dashboard/DashboardHeader.vue'
-import DashboardSidebar from '../components/dashboard/DashboardSidebar.vue'
+import ManagementHeader from '@/components/shared/ManagementHeader.vue'
+import ManagementSidebar from '@/components/shared/ManagementSidebar.vue'
+
+import type { NavigationItem } from '@/types/navigation'
 
 const sidebarId = 'dashboard-sidebar'
+
+const navigationItems: NavigationItem[] = [
+  {
+    id: 'overview',
+    label: '營運總覽',
+    to: { name: 'dashboard-overview' },
+    icon: LayoutDashboard,
+  },
+]
+
 const isSidebarOpen = ref(false)
-const header = ref<InstanceType<typeof DashboardHeader> | null>(null)
+const header = ref<InstanceType<typeof ManagementHeader> | null>(null)
 
 function toggleSidebar() {
   isSidebarOpen.value = !isSidebarOpen.value
@@ -23,8 +36,9 @@ function closeSidebar() {
 
 <template>
   <div class="dashboard-layout" @keydown.esc="closeSidebar">
-    <DashboardHeader
+    <ManagementHeader
       ref="header"
+      title="ReserveHub 餐廳管理"
       :sidebar-id="sidebarId"
       :is-sidebar-open="isSidebarOpen"
       @toggle-sidebar="toggleSidebar"
@@ -36,7 +50,11 @@ function closeSidebar() {
         class="dashboard-layout__sidebar"
         :class="{ 'dashboard-layout__sidebar--open': isSidebarOpen }"
       >
-        <DashboardSidebar @select-link="closeSidebar" />
+        <ManagementSidebar
+          label="餐廳管理導覽"
+          :items="navigationItems"
+          @select-link="closeSidebar"
+        />
       </div>
 
       <main class="dashboard-layout__main">

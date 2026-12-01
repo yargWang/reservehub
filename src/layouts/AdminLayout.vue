@@ -1,13 +1,26 @@
 <script setup lang="ts">
+import { LayoutDashboard } from 'lucide-vue-next'
 import { ref } from 'vue'
 import { RouterView } from 'vue-router'
 
-import AdminHeader from '../components/admin/AdminHeader.vue'
-import AdminSidebar from '../components/admin/AdminSidebar.vue'
+import ManagementHeader from '@/components/shared/ManagementHeader.vue'
+import ManagementSidebar from '@/components/shared/ManagementSidebar.vue'
+
+import type { NavigationItem } from '@/types/navigation'
 
 const sidebarId = 'admin-sidebar'
+
+const navigationItems: NavigationItem[] = [
+  {
+    id: 'overview',
+    label: '平台總覽',
+    to: { name: 'admin-overview' },
+    icon: LayoutDashboard,
+  },
+]
+
 const isSidebarOpen = ref(false)
-const header = ref<InstanceType<typeof AdminHeader> | null>(null)
+const header = ref<InstanceType<typeof ManagementHeader> | null>(null)
 
 function toggleSidebar() {
   isSidebarOpen.value = !isSidebarOpen.value
@@ -23,8 +36,9 @@ function closeSidebar() {
 
 <template>
   <div class="admin-layout" @keydown.esc="closeSidebar">
-    <AdminHeader
+    <ManagementHeader
       ref="header"
+      title="ReserveHub 平台管理"
       :sidebar-id="sidebarId"
       :is-sidebar-open="isSidebarOpen"
       @toggle-sidebar="toggleSidebar"
@@ -36,7 +50,11 @@ function closeSidebar() {
         class="admin-layout__sidebar"
         :class="{ 'admin-layout__sidebar--open': isSidebarOpen }"
       >
-        <AdminSidebar @select-link="closeSidebar" />
+        <ManagementSidebar
+          label="平台管理導覽"
+          :items="navigationItems"
+          @select-link="closeSidebar"
+        />
       </div>
 
       <main class="admin-layout__main">
