@@ -4,9 +4,9 @@ Last updated: 2026-12-02
 
 ## Current Status
 
-- Current branch: `feat/project-architecture`
-- Latest engineering-validated milestone: **Sprint 1.8 — Code Review & Pull Request Preparation**
-- Next step: Push the validated branch and open the Sprint 1 PR when GitHub write access is available. Human review and Squash and Merge are required before starting Sprint 2.
+- Current branch: `feat/deployment`
+- Latest engineering-validated milestone: **Sprint 1.9 — Deployment & CI/CD**
+- Next step: open the deployment PR, connect Vercel and verify Preview and Production. Sprint 2 is paused.
 
 ## Completed
 
@@ -279,10 +279,27 @@ The final Sprint 1.7 regression suite passed 35 tests across 8 files.
 - [x] Confirmed that the build emits separate lazy layout and overview chunks for Dashboard and Admin. The entry JavaScript is about 38.2 kB gzip.
 - [x] Added root developer guidance and a learning record, and documented setup, the three application areas and current feature limits in the README.
 - [x] Passed format, lint, type-check, 8 test files / 35 tests, production build and Git diff check.
-- [ ] Push and open the PR to main. Git Credential Manager failed inside the Windows sandbox, and no usable cached GitHub credential was accessible.
-- [ ] Human code review and Squash and Merge.
+- [x] Push and open GitHub PR #1 to main.
+- [x] PR #1 merged into main at `13a7a6c`. Confirmed the merge and matching feature tree from origin.
 
-## Sprint 2 — Scope Pending Confirmation
+## Sprint 1.9 — Deployment & CI/CD
+
+- [x] Added Vercel Vite configuration to build with npm into `dist` and rewrite SPA requests to `/index.html` while keeping Vue Router history mode.
+- [x] Added the lazy `/demo` route, mock-data notice, three area links and a return path via Customer home. The build emitted separate Demo, Dashboard and Admin chunks.
+- [x] Added a GitHub Actions workflow for PRs targeting `main` and pushes to `main`. CI uses Node 24, `npm ci` and check-only formatting and linting. Its repository token has read-only contents access.
+- [x] Aligned Node engine minimums with the locked dependencies, repaired optional peer entries required by `npm ci`, and updated the existing transitive CI dependency `cross-spawn` to 7.1.2. Production dependency audit reported zero vulnerabilities. Five moderate development dependency advisories remain.
+- [x] Passed clean install, format, lint, check-only format and lint, type-check, 8 test files / 41 tests, production build and Git diff check on Node 24.23.0.
+- [x] Tested direct loads and reloads of `/`, `/demo`, `/restaurants`, `/dashboard`, and `/admin` in local Vite Preview with Edge. Verified page titles and no page-level horizontal overflow at 320, 390, 768, 1023, 1024 and 1440 px.
+- [x] Verified Demo keyboard skip link, visible focus, keyboard navigation to Customer and back, SPA main focus and accessibility-tree landmark and link names. The lowest sampled default Demo text contrast was 5.23:1. Unit tests cover Demo links to all three areas.
+- [ ] Verify the workflow run on GitHub after opening the deployment PR. Connect Vercel to the repository, enable Preview deployment for the feature branch and use main as the Production Branch.
+
+### Pending Manual Validation
+
+- On Vercel Preview and Production, directly open and reload all five routes. Verify asset loading, the deployed Node version, and access to Production in a signed-out browser. Record the verified public Demo URL after release.
+- Check Demo interaction-state contrast and announcements with assistive technology. Local Preview served the build using Vite's fallback.
+
+
+## Sprint 2 — Paused
 
 No formal Sprint 2 definition was found in the tracked documentation or available Git history. Candidate scope for confirmation is customer restaurant discovery: agree the data source and contract, build the listing and approved filters with loading, empty, error and retry states, then validate and submit a feature PR. Start from updated main after the Sprint 1 human merge.
 
@@ -290,10 +307,10 @@ No formal Sprint 2 definition was found in the tracked documentation or availabl
 ## Git Workflow
 
 - Keep `main` as the stable branch.
-- Continue Sprint 1 development on `feat/project-architecture`.
+- Continue deployment work on `feat/deployment`.
 - Use Conventional Commits.
 - Commit and push validated feature milestones.
-- Open a pull request to `main` after Sprint 1.8 validation.
+- Open a deployment pull request to `main` after local validation.
 - Perform manual code review before Squash and Merge.
 - Do not rewrite remote Git history.
 

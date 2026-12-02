@@ -21,3 +21,16 @@
 - **遇到的問題** · 初次使用 Edge DevTools Protocol 調整視窗時，執行環境未模擬焦點，使跨斷點驗證出現假失敗。啟用頁面焦點模擬後，同一份正式成品通過雙向交接。
 - **面試問題** · 為何 SPA 路由切換需要管理焦點？query-only 導覽為何應保留焦點？何時採用 composable 或 Pinia？如何讓寬表格維持表格語意和鍵盤操作？
 - **實作練習** · 使用 Tab、Space、Escape 操作側欄並跨越 1023/1024 px。於 Accessibility Tree 比對表格 caption 與四個欄頭。新增測試路由並檢查初始載入、路徑導覽及 query 更新的焦點差異。
+
+## Sprint 1.9 · 公開展示與 CI/CD
+
+| 技術 | 關鍵位置與取捨 |
+| --- | --- |
+| SPA Deep Linking | `vercel.json` 讓靜態主機把 SPA 路徑交回 `index.html`，再由 `src/router/index.ts` 的 `createWebHistory` 解析。Hash 路由也能直接載入，但會改變現有網址形式。 |
+| 展示與產品邊界 | `src/views/demo/DemoView.vue` 是獨立的 lazy route，沿用 BaseCard 和 tokens。用現有頁面連結展示三區，保留原本布局和業務導覽。 |
+| CI 與發佈 | `.github/workflows/ci.yml` 以唯讀權限在 PR 和 `main` 推送時驗證。Vercel Git 整合負責發佈，功能分支使用 Preview，`main` 使用 Production。 |
+| 可重現安裝 | `npm ci` 發現現有 lockfile 缺少 `@emnapi` 的選用依賴解析。用符合 engine 需求的 Node 24 更新 lockfile，並把 Node 下限與實際鎖定的測試套件對齊。 |
+| 路由回歸 | `src/__tests__/App.spec.ts` 驗證展示頁的標題、skip link、三區入口與頁面切換後焦點。實際主機的網址重新整理需要在部署後再驗收。 |
+
+- **面試問題** · 為何 Vue Router 的 history mode 在點擊連結正常，重新整理深層網址卻可能得到 404？CI 檢查為何應避免 `--fix`？
+- **實作練習** · 在本機執行唯讀 CI 指令，比較 Git 工作樹。Vercel 發佈後，在無痕視窗直接貼上三區網址、重新整理，再從 `/demo` 用鍵盤依序進入三區。
