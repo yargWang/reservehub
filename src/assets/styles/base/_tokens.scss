@@ -1,0 +1,74 @@
+@use 'sass:meta';
+@use '../abstracts' as a;
+
+:root {
+  // Primitive colors
+  @each $name, $value in a.$colors {
+    --color-#{$name}: #{$value};
+  }
+
+  // Semantic colors
+  @each $name, $value in a.$semantic-colors {
+    --color-#{$name}: #{$value};
+  }
+
+  // Border widths
+  @each $name, $value in a.$border-widths {
+    --border-width-#{$name}: #{$value};
+  }
+
+  // Border radii
+  @each $name, $value in a.$radii {
+    --radius-#{$name}: #{$value};
+  }
+
+  // Shadows
+  @each $name, $value in a.$shadows {
+    --shadow-#{$name}: #{$value};
+  }
+
+  // Primitive spacing
+  @each $name, $value in a.$spacing {
+    --space-#{$name}: #{$value};
+  }
+
+  // Semantic spacing
+  @each $name, $value in a.$semantic-spacing {
+    --space-#{$name}: #{$value};
+  }
+
+  // Container widths
+  @each $name, $value in a.$container-widths {
+    --container-#{$name}: #{$value};
+  }
+
+  // Font families
+  @each $name, $value in a.$font-families {
+    --font-family-#{$name}: #{meta.inspect($value)};
+  }
+
+  // Primitive font sizes
+  @each $name, $value in a.$font-sizes {
+    --font-size-#{$name}: #{$value};
+  }
+
+  // Font weights
+  @each $name, $value in a.$font-weights {
+    --font-weight-#{$name}: #{$value};
+  }
+
+  // Line heights
+  @each $name, $value in a.$line-heights {
+    --line-height-#{$name}: #{$value};
+  }
+
+  // Letter spacing
+  @each $name, $value in a.$letter-spacings {
+    --letter-spacing-#{$name}: #{$value};
+  }
+
+  // Semantic font sizes
+  @each $name, $value in a.$semantic-font-sizes {
+    --font-size-#{$name}: #{$value};
+  }
+}

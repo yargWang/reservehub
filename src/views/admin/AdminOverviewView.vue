@@ -1,0 +1,100 @@
+<script setup lang="ts">
+import StatCard from '@/components/shared/StatCard.vue'
+
+interface OverviewStat {
+  id: string
+  label: string
+  value: number
+  unit: string
+}
+
+const reportDate = '2026-12-01'
+
+const stats: OverviewStat[] = [
+  {
+    id: 'restaurants',
+    label: '合作餐廳',
+    value: 24,
+    unit: '間',
+  },
+  {
+    id: 'members',
+    label: '平台會員',
+    value: 1280,
+    unit: '人',
+  },
+  {
+    id: 'reservations',
+    label: '今日平台預約',
+    value: 86,
+    unit: '筆',
+  },
+  {
+    id: 'pending-restaurants',
+    label: '待審核餐廳',
+    value: 3,
+    unit: '間',
+  },
+]
+
+const numberFormatter = new Intl.NumberFormat('zh-TW')
+</script>
+
+<template>
+  <div class="admin-overview">
+    <div class="admin-overview__intro">
+      <h1 class="admin-overview__title">平台總覽</h1>
+
+      <p class="admin-overview__description">掌握 ReserveHub 整體營運狀況。</p>
+
+      <p class="admin-overview__date">
+        示範資料 · <time :datetime="reportDate">{{ reportDate }}</time>
+      </p>
+    </div>
+
+    <dl class="admin-overview__stats" aria-label="平台營運統計">
+      <StatCard
+        v-for="stat in stats"
+        :key="stat.id"
+        :label="stat.label"
+        :value="numberFormatter.format(stat.value)"
+        :unit="stat.unit"
+      />
+    </dl>
+  </div>
+</template>
+
+<style scoped lang="scss">
+.admin-overview {
+  display: grid;
+  gap: var(--space-6);
+
+  &__intro {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  &__title {
+    color: var(--color-text);
+    font-size: var(--font-size-h1);
+    line-height: var(--line-height-heading);
+  }
+
+  &__description,
+  &__date {
+    color: var(--color-text-secondary);
+  }
+
+  &__date {
+    font-size: var(--font-size-sm);
+  }
+
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: var(--space-card-gap);
+    margin: 0;
+    min-width: 0;
+  }
+}
+</style>

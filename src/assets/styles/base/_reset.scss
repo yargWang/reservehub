@@ -1,0 +1,63 @@
+// ==================================================
+// Modern CSS Reset
+// ==================================================
+
+// Consistent box model
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+// Reset default document margin
+body {
+  margin: 0;
+  min-width: 0;
+  min-height: 100vh;
+}
+
+// Reset default block-level margins
+:where(h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd) {
+  margin: 0;
+}
+
+// Responsive media
+:where(img, picture, video, canvas) {
+  display: block;
+  max-width: 100%;
+}
+
+:where(img, video, canvas) {
+  height: auto;
+}
+
+// Inherit typography in form controls
+:where(button, input, textarea, select) {
+  font: inherit;
+  color: inherit;
+}
+
+// Consistent textarea resizing
+:where(textarea) {
+  resize: vertical;
+}
+
+// Reset lists only when explicitly requested
+:where(ul, ol)[role='list'] {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Accessible keyboard focus
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+// Respect reduced-motion preferences
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
