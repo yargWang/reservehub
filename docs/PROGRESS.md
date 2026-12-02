@@ -5,8 +5,8 @@ Last updated: 2026-12-02
 ## Current Status
 
 - Current branch: `feat/project-architecture`
-- Latest engineering-validated milestone: **Sprint 1.7.3 — Regression Tests & Sprint Closure**
-- Next step: **Sprint 1.8 — Code Review & Pull Request**
+- Latest engineering-validated milestone: **Sprint 1.8 — Code Review & Pull Request Preparation**
+- Next step: Push the validated branch and open the Sprint 1 PR when GitHub write access is available. Human review and Squash and Merge are required before starting Sprint 2.
 
 ## Completed
 
@@ -263,10 +263,28 @@ The final Sprint 1.7 regression suite passed 35 tests across 8 files.
 - [x] Verified Dashboard table keyboard scrolling at 320 px and its accessible name and four column headers in the accessibility tree.
 - [x] Verified reduced-motion emulation on Dashboard, including automatic scrolling behavior and zero transition duration for the sampled header link.
 
+- [x] Lighthouse 13.6.0 reported 100/100 accessibility and passed the automated color-contrast audit on all four routes.
+- [x] Verified that the focused skip link entered the viewport and showed a solid outline on all four routes.
+
 #### Pending Manual Validation
 
 - Firefox and Safari sidebar focus handoff and table operation.
 - Screen-reader landmark and table announcements, physical touch scrolling, and visual review of focus indicators and contrast across interaction states.
+
+
+## Sprint 1.8 — Code Review & Pull Request Preparation
+
+- [x] Reviewed route and component boundaries, TypeScript models, API services, SCSS tokens and breakpoints, accessibility, test coverage, dependencies and production output.
+- [x] Removed the unused scaffold counter store. Retained Pinia registration, the planned date-fns dependency and the typed API/model scaffolding. The Dashboard fixture has a local status model. Align it with a confirmed API contract before wiring the page to real data.
+- [x] Confirmed that the build emits separate lazy layout and overview chunks for Dashboard and Admin. The entry JavaScript is about 38.2 kB gzip.
+- [x] Added root developer guidance and a learning record, and documented setup, the three application areas and current feature limits in the README.
+- [x] Passed format, lint, type-check, 8 test files / 35 tests, production build and Git diff check.
+- [ ] Push and open the PR to main. Git Credential Manager failed inside the Windows sandbox, and no usable cached GitHub credential was accessible.
+- [ ] Human code review and Squash and Merge.
+
+## Sprint 2 — Scope Pending Confirmation
+
+No formal Sprint 2 definition was found in the tracked documentation or available Git history. Candidate scope for confirmation is customer restaurant discovery: agree the data source and contract, build the listing and approved filters with loading, empty, error and retry states, then validate and submit a feature PR. Start from updated main after the Sprint 1 human merge.
 
 
 ## Git Workflow
