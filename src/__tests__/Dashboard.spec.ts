@@ -35,8 +35,27 @@ describe('Dashboard', () => {
       const totals = wrapper.findAll('dl dd').map((item) => item.text().replace(/\s/g, ''))
 
       expect(totals).toEqual(['4筆', '1筆', '7桌', '6人'])
+    } finally {
+      wrapper.unmount()
+    }
+  })
 
-      const table = wrapper.get('main table')
+  it('labels the keyboard-scrollable region and associates column headers', async () => {
+    const { wrapper } = await mountDashboard()
+    try {
+      const region = wrapper.get('main [role="region"]')
+      const table = region.get('table')
+      const caption = table.get('caption')
+
+      expect(region.attributes('tabindex')).toBe('0')
+      expect(caption.attributes('id')).toBeTruthy()
+      expect(region.attributes('aria-labelledby')).toBe(caption.attributes('id'))
+      expect(table.findAll('thead th[scope="col"]').map((cell) => cell.text())).toEqual([
+        '預約時間',
+        '訂位人',
+        '人數',
+        '狀態',
+      ])
 
       expect(table.get('caption').text()).toBe('近期預約')
       expect(table.findAll('tbody tr')).toHaveLength(5)

@@ -183,4 +183,31 @@ describe('ManagementShell', () => {
       wrapper.unmount()
     }
   })
+
+  it.each(['sidebar link', 'toggle'] as const)(
+    'hands off focus when the %s loses its layout box',
+    async (control) => {
+      const { wrapper } = await mountShell()
+      try {
+        const toggle = wrapper.get('button').element
+        const link = wrapper.get<HTMLAnchorElement>('#test-sidebar nav a').element
+        const [hiddenControl, replacement] =
+          control === 'sidebar link' ? [link, toggle] : [toggle, link]
+
+        mockVisibleToggle(toggle)
+        vi.spyOn(hiddenControl, 'getClientRects').mockReturnValue(
+          Object.assign([], { item: () => null }),
+        )
+        hiddenControl.focus()
+        expect(document.activeElement).toBe(hiddenControl)
+        hiddenControl.blur()
+        await flushPromises()
+
+        expect(document.activeElement).toBe(replacement)
+      } finally {
+        vi.restoreAllMocks()
+        wrapper.unmount()
+      }
+    },
+  )
 })

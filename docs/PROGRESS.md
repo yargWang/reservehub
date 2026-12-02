@@ -1,13 +1,12 @@
 # ReserveHub Development Progress
 
-Last updated: 2026-12-01
+Last updated: 2026-12-02
 
 ## Current Status
 
 - Current branch: `feat/project-architecture`
-- Latest fully validated sprint: **Sprint 1.6 — Base Components & Refactoring**
-- Current milestone: **Sprint 1.7.2 — Consolidated Fixes**
-- Next step: **Sprint 1.7.3 — Regression Tests & Sprint Closure**
+- Latest engineering-validated milestone: **Sprint 1.7.3 — Regression Tests & Sprint Closure**
+- Next step: **Sprint 1.8 — Code Review & Pull Request**
 
 ## Completed
 
@@ -221,19 +220,8 @@ Route boundaries separate application areas but do not enforce authorization.
 
 ### Testing
 
-| Test File                 | Test Cases |
-| ------------------------- | ---------: |
-| App.spec.ts               |          1 |
-| Dashboard.spec.ts         |          2 |
-| Admin.spec.ts             |          3 |
-| BaseCard.spec.ts          |          3 |
-| StatCard.spec.ts          |          3 |
-| ManagementHeader.spec.ts  |          3 |
-| ManagementSidebar.spec.ts |          3 |
-| ManagementShell.spec.ts   |          4 |
-| Total                     |         22 |
+The final Sprint 1.7 regression suite passed 35 tests across 8 files.
 
-Target milestone validation: 8 test files and 22 passing tests.
 
 ## Architecture Decisions
 
@@ -266,20 +254,20 @@ Target milestone validation: 8 test files and 22 passing tests.
 - [x] Pass milestone validation: `npm run format`, `npm run lint`, `npm run type-check`, `npm run test:unit -- --run`, `npm run build` and `git diff --check`.
 - [x] Verify in the local Chromium browser: four page titles, skip-link focus, SPA focus, Escape focus restoration, focus handoff in both directions across the management breakpoint, and keyboard scrolling within the Dashboard table at 320 px. Dashboard and Admin showed no page-level horizontal overflow at the tested widths.
 
-## Next Step
-
 ### Sprint 1.7.3 — Regression Tests & Sprint Closure
 
-- [ ] Add automated accessibility regression coverage for keyboard and responsive behavior.
-- [ ] Verify sidebar focus handoff and table operation in Firefox and Safari.
-- [ ] Verify landmark and table announcements with a screen reader and horizontal table scrolling on a touch device.
-- [ ] Run Lighthouse and complete the WCAG AA contrast and reduced-motion review.
-- [ ] Run final engineering validation and review the diff before closing Sprint 1.7.
+- [x] Split route, skip-link and initial-focus tests. Added regression coverage for responsive focus handoff and reservation table semantics.
+- [x] Passed format, lint, type-check, 35 unit and integration tests, production build and Git diff check.
+- [x] Headless Edge with page focus emulation: verified that Customer home, restaurant exploration, Dashboard and Admin had no page-level horizontal overflow at 320, 390, 768, 1023, 1024, 1280 and 1440 px.
+- [x] Verified keyboard skip-link activation and main landmark accessibility tree on all four routes. Verified bidirectional 1023/1024 px focus handoff, Space/Tab/Escape and focus restoration in both management layouts.
+- [x] Verified Dashboard table keyboard scrolling at 320 px and its accessible name and four column headers in the accessibility tree.
+- [x] Verified reduced-motion emulation on Dashboard, including automatic scrolling behavior and zero transition duration for the sampled header link.
 
-## Upcoming
+#### Pending Manual Validation
 
-- [ ] Sprint 1.7 — Responsive & Accessibility
-- [ ] Sprint 1.8 — Code Review & Pull Request
+- Firefox and Safari sidebar focus handoff and table operation.
+- Screen-reader landmark and table announcements, physical touch scrolling, and visual review of focus indicators and contrast across interaction states.
+
 
 ## Git Workflow
 
