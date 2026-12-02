@@ -9,6 +9,12 @@ const router = createRouter({
 
   routes: [
     {
+      path: '/demo',
+      name: 'demo',
+      component: () => import('../views/demo/DemoView.vue'),
+      meta: { title: '作品展示' },
+    },
+    {
       path: '/',
       component: CustomerLayout,
 

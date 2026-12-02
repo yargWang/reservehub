@@ -26,6 +26,7 @@ describe('App accessibility', () => {
   it.each([
     ['/', '首頁'],
     ['/restaurants', '探索餐廳'],
+    ['/demo', '作品展示'],
     ['/dashboard', '餐廳營運總覽'],
     ['/admin', '平台管理總覽'],
   ])('sets the document title and preserves initial focus on %s', async (path, title) => {
@@ -35,7 +36,7 @@ describe('App accessibility', () => {
     expect(document.activeElement).toBe(document.body)
   })
 
-  it.each(['/', '/dashboard', '/admin'])(
+  it.each(['/', '/dashboard', '/admin', '/demo'])(
     'skips to the unique main landmark on %s',
     async (path) => {
       const { wrapper } = await mountApp(path)
@@ -64,6 +65,35 @@ describe('App accessibility', () => {
     expect(document.title).toBe(`${title} | ReserveHub`)
     expect(document.activeElement).toBe(wrapper.get('main#main-content').element)
   })
+
+  it('opens the demo from the customer home and focuses its main landmark', async () => {
+    const { router, wrapper } = await mountApp()
+    await wrapper.get('main a[href="/demo"]').trigger('click')
+    await flushPromises()
+
+    expect(router.currentRoute.value.name).toBe('demo')
+    expect(document.title).toBe('作品展示 | ReserveHub')
+    expect(wrapper.get('main h1').text()).toBe('ReserveHub')
+    expect(document.activeElement).toBe(wrapper.get('main#main-content').element)
+  })
+
+  it.each([
+    ['/', 'home', '顧客前台'],
+    ['/dashboard', 'dashboard-overview', '餐廳營運後台'],
+    ['/admin', 'admin-overview', '平台管理後台'],
+  ])(
+    'launches %s from the demo and moves focus to its main landmark',
+    async (path, name, label) => {
+      const { router, wrapper } = await mountApp('/demo')
+      const link = wrapper.get(`nav[aria-labelledby="demo-areas"] a[href="${path}"]`)
+      expect(link.text()).toBe(label)
+      await link.trigger('click')
+      await flushPromises()
+
+      expect(router.currentRoute.value.name).toBe(name)
+      expect(document.activeElement).toBe(wrapper.get('main#main-content').element)
+    },
+  )
 
   it('preserves keyboard focus on query-only navigation', async () => {
     const { router, wrapper } = await mountApp('/restaurants')

@@ -1,8 +1,13 @@
+<script setup lang="ts">
+import { RouterLink } from 'vue-router'
+</script>
+
 <template>
   <section class="home">
     <h1 class="home__title">ReserveHub</h1>
 
     <p class="home__description">找到理想餐廳，預約美好時光。</p>
+    <RouterLink class="home__demo-link" :to="{ name: 'demo' }">作品展示</RouterLink>
   </section>
 </template>
 
@@ -30,6 +35,13 @@
     @include a.respond-to('md') {
       font-size: var(--font-size-5xl);
     }
+  }
+
+  &__demo-link {
+    display: inline-block;
+    margin-block-start: var(--space-6);
+    color: var(--color-primary);
+    font-weight: var(--font-weight-semibold);
   }
 
   &__description {
