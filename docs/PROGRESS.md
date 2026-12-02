@@ -4,9 +4,9 @@ Last updated: 2026-12-02
 
 ## Current Status
 
-- Current branch: `feat/deployment`
-- Latest engineering-validated milestone: **Sprint 1.9 — Deployment & CI/CD**
-- Next step: open the deployment PR, connect Vercel and verify Preview and Production. Sprint 2 is paused.
+- Current closure branch: `docs/deployment-closure`
+- Latest completed milestone: **Sprint 1.9 — Deployment & CI/CD**
+- Next step: **Sprint 2 — Customer Restaurant Discovery**. Implementation has not started.
 
 ## Completed
 
@@ -222,7 +222,6 @@ Route boundaries separate application areas but do not enforce authorization.
 
 The final Sprint 1.7 regression suite passed 35 tests across 8 files.
 
-
 ## Architecture Decisions
 
 - Keep Customer, Dashboard and Admin as separate route boundaries.
@@ -271,7 +270,6 @@ The final Sprint 1.7 regression suite passed 35 tests across 8 files.
 - Firefox and Safari sidebar focus handoff and table operation.
 - Screen-reader landmark and table announcements, physical touch scrolling, and visual review of focus indicators and contrast across interaction states.
 
-
 ## Sprint 1.8 — Code Review & Pull Request Preparation
 
 - [x] Reviewed route and component boundaries, TypeScript models, API services, SCSS tokens and breakpoints, accessibility, test coverage, dependencies and production output.
@@ -282,7 +280,7 @@ The final Sprint 1.7 regression suite passed 35 tests across 8 files.
 - [x] Push and open GitHub PR #1 to main.
 - [x] PR #1 merged into main at `13a7a6c`. Confirmed the merge and matching feature tree from origin.
 
-## Sprint 1.9 — Deployment & CI/CD
+## Sprint 1.9 — Deployment & CI/CD (Complete)
 
 - [x] Added Vercel Vite configuration to build with npm into `dist` and rewrite SPA requests to `/index.html` while keeping Vue Router history mode.
 - [x] Added the lazy `/demo` route, mock-data notice, three area links and a return path via Customer home. The build emitted separate Demo, Dashboard and Admin chunks.
@@ -291,26 +289,34 @@ The final Sprint 1.7 regression suite passed 35 tests across 8 files.
 - [x] Passed clean install, format, lint, check-only format and lint, type-check, 8 test files / 41 tests, production build and Git diff check on Node 24.23.0.
 - [x] Tested direct loads and reloads of `/`, `/demo`, `/restaurants`, `/dashboard`, and `/admin` in local Vite Preview with Edge. Verified page titles and no page-level horizontal overflow at 320, 390, 768, 1023, 1024 and 1440 px.
 - [x] Verified Demo keyboard skip link, visible focus, keyboard navigation to Customer and back, SPA main focus and accessibility-tree landmark and link names. The lowest sampled default Demo text contrast was 5.23:1. Unit tests cover Demo links to all three areas.
-- [ ] Verify the workflow run on GitHub after opening the deployment PR. Connect Vercel to the repository, enable Preview deployment for the feature branch and use main as the Production Branch.
+- [x] GitHub Actions passed and deployment PR #2 was manually reviewed and merged into `main` at `9ea5f7e`. Merge verified from remote history and [main CI run](https://github.com/yargWang/reservehub/actions/runs/46899840327).
+- [x] Maintainer verified Vercel Node.js 24.x, successful Preview and Production deployments, signed-out access to Production, direct navigation and reload of all five routes, and Demo Portal links to all three areas.
+- [x] Closure independently confirmed unauthenticated HTTP 200 with the SPA entry at `/`, `/demo`, `/restaurants`, `/dashboard`, and `/admin`.
+- Production: [ReserveHub](https://reservehub-flame.vercel.app/) · [Demo Portal](https://reservehub-flame.vercel.app/demo)
 
 ### Pending Manual Validation
 
-- On Vercel Preview and Production, directly open and reload all five routes. Verify asset loading, the deployed Node version, and access to Production in a signed-out browser. Record the verified public Demo URL after release.
-- Check Demo interaction-state contrast and announcements with assistive technology. Local Preview served the build using Vite's fallback.
+- Firefox and Safari behavior, including sidebar focus handoff and keyboard table operation.
+- Screen reader landmark and table announcements, physical touch scrolling, and Demo interaction-state contrast and visible focus.
 
+### Technical Debt Before Sprint 2
 
-## Sprint 2 — Paused
+- `lucide-vue-next` is deprecated. Evaluate migration to `@lucide/vue`, including icon exports, rendered accessibility attributes and bundle size.
+- The five moderate audit entries are `@vue/test-utils`, `js-beautify`, `editorconfig`, `glob` and `minimatch`. The audit reports both affected tooling and transitive advisory paths. The relevant file-pattern processing is in the development/test chain. The production-only audit reported zero findings. Review whether CI or local tooling processes untrusted patterns, then test compatible tooling upgrades and re-run both audits.
+- npm flagged the `@parcel/watcher` install script. Review its native-binary and source-build paths before changing install-script permissions. Recheck clean install and development file watching on Windows and Linux.
+- Validate Node.js and npm compatibility across Windows and the Linux CI/build environment, including lockfile resolution and optional native packages. Record the Node/npm pairs used for clean installs.
 
-No formal Sprint 2 definition was found in the tracked documentation or available Git history. Candidate scope for confirmation is customer restaurant discovery: agree the data source and contract, build the listing and approved filters with loading, empty, error and retry states, then validate and submit a feature PR. Start from updated main after the Sprint 1 human merge.
+## Sprint 2 — Customer Restaurant Discovery
 
+Next milestone, pending kickoff. The proposed scope is to confirm the data source and contract, then build the restaurant listing and approved filters with loading, empty, error and retry states.
 
 ## Git Workflow
 
 - Keep `main` as the stable branch.
-- Continue deployment work on `feat/deployment`.
+- Use `docs/deployment-closure` for the Sprint 1.9 documentation handoff.
 - Use Conventional Commits.
 - Commit and push validated feature milestones.
-- Open a deployment pull request to `main` after local validation.
+- Open a documentation pull request to `main` after validation.
 - Perform manual code review before Squash and Merge.
 - Do not rewrite remote Git history.
 
